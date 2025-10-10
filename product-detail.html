@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" class="dark:bg-gray-900 dark:text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWAII - Product Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 font-sans dark:bg-gray-900 dark:text-gray-200">
+    <!-- Topbar -->
+    <div id="topbar" class="bg-gray-800 text-white py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Back Button on the Left -->
+            <button id="backButton" class="text-gray-300 hover:text-white">Back</button>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-800 dark:text-gray-200">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <!-- Logo will be added by JavaScript -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">Home</a>
+                    <a href="shop.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">Shop</a>
+                    <a href="sales.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 flex items-center">
+                        Sales
+                        <span class="ml-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">Hot</span>
+                    </a>
+                    <a href="contact.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">Contact</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="cart.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+                <a href="wishlist.html" class="text-gray-600 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">
+                    <i class="fas fa-heart"></i>
+                </a>
+                <!-- Currency Selector -->
+                <select id="currencySelect" onchange="convertCurrency()" class="border rounded-lg py-1 px-2 dark:bg-gray-700 dark:text-gray-200">
+                    <option value="USD">USD</option>
+                    <option value="PKR">PKR</option>
+                </select>
+                <!-- Theme Switch -->
+                <label class="flex items-center space-x-2">
+                    <span class="text-gray-600 dark:text-gray-300">Dark Mode</span>
+                    <input id="themeSwitch" type="checkbox" class="toggle-checkbox">
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="bg-white p-8 rounded-lg shadow-md flex flex-col md:flex-row dark:bg-gray-800 dark:text-gray-200">
+            <div class="md:w-1/2">
+                <img id="productImage" src="https://via.placeholder.com/300" alt="Product Image" class="w-full rounded-lg object-cover">
+            </div>
+            <div class="md:w-1/2 md:pl-8 mt-4 md:mt-0">
+                <h2 id="productName" class="text-2xl font-bold"></h2>
+                <p id="productPrice" class="text-xl text-gray-600 mt-2 dark:text-gray-300"></p>
+                <p id="productDescription" class="text-gray-600 mt-4 dark:text-gray-300"></p>
+                <div id="productDetail" class="mt-4">
+                    <div class="mb-4">
+                        <label for="productSize" class="block text-gray-600 dark:text-gray-300 mb-2">Size:</label>
+                        <select id="productSize" class="border rounded-lg py-2 px-4 w-full dark:bg-gray-700 dark:text-gray-200">
+                            <option value="">Select Size</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label for="productColor" class="block text-gray-600 dark:text-gray-300 mb-2">Color:</label>
+                        <select id="productColor" class="border rounded-lg py-2 px-4 w-full dark:bg-gray-700 dark:text-gray-200">
+                            <option value="">Select Color</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-6 space-x-4">
+                    <button onclick="addToCartFromDetail()" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg">Add to Cart</button>
+                    <button onclick="addToWishlistFromDetail()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded-lg dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">Add to Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 dark:bg-gray-900">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">HAWAII</h3>
+                <p class="text-gray-400">Your go-to store for the latest in fashion and style.</p>
+                <div class="flex space-x-4 mt-2">
+                    <!-- Social icons will be added by JavaScript -->
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                    <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    <li><a href="faqs.html" class="text-gray-400 hover:text-white">FAQs</a></li>
+                    <li><a href="reviews.html" class="text-gray-400 hover:text-white">Reviews</a></li>
+                    <li><a href="sales.html" class="text-gray-400 hover:text-white">Sales</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Customer Service</h3>
+                <ul class="space-y-2">
+                    <li><a href="returns.html" class="text-gray-400 hover:text-white">Returns</a></li>
+                    <li><a href="shipping.html" class="text-gray-400 hover:text-white">Shipping</a></li>
+                    <li><a href="privacy.html" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Newsletter</h3>
+                <p class="text-gray-400 mb-4">Stay updated with the latest fashion trends.</p>
+                <input id="newsletterEmail" type="email" placeholder="Enter your email" class="w-full py-2 px-4 rounded-lg text-gray-800 dark:bg-gray-700 dark:text-gray-200">
+                <button onclick="subscribeNewsletter()" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg mt-2">Subscribe</button>
+            </div>
+        </div>
+        <div class="mt-8 text-center text-gray-400">
+            <p>© 2025 HAWAII. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Popup Modal -->
+    <div id="popupModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-sm w-full transform transition-all duration-300 scale-95 dark:bg-gray-800 dark:text-gray-200">
+            <p id="popupMessage" class="text-gray-800 mb-4 dark:text-gray-200"></p>
+            <button onclick="closePopup()" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg w-full">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

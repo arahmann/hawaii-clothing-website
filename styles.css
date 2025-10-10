@@ -1,0 +1,877 @@
+/* HAWAII Custom Styles */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background-color: #f9fafb;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Container (Avoid Tailwind Conflict) */
+.shop-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Hero Slideshow */
+.hero-slideshow {
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.slideshow-container {
+    position: relative;
+    width: 100%;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slide img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: opacity 0.5s ease;
+}
+
+.slide img[src*='placeholder'] {
+    background-color: #e5e7eb;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.slide .absolute {
+    transition: background-color 0.3s ease;
+}
+
+.hero-slideshow:hover .slide .absolute {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.slide h1 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.slide a {
+    transform: translateY(10px);
+    opacity: 0;
+    animation: slideUp 0.5s ease forwards 0.3s;
+}
+
+@keyframes slideUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Navigation Arrows */
+.prev, .next {
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    opacity: 0.7;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    opacity: 1;
+    transform: none !important; /* Override button hover scale */
+}
+
+.prev::after, .next::after {
+    display: none !important; /* Disable ripple effect */
+}
+
+/* Navigation Dots */
+.dots {
+    text-align: center;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active, .dot:hover {
+    background-color: #2563eb;
+}
+
+@media (max-width: 768px) {
+    .slide img {
+        height: 240px;
+    }
+    .slide h1 {
+        font-size: 1.875rem;
+    }
+    .slide a {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    .prev, .next {
+        padding: 1rem;
+    }
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+nav.scrolled {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav .logo-link span {
+    color: #1f2937;
+    transition: color 0.3s ease;
+}
+
+html.dark nav .logo-link span {
+    color: #e5e7eb; /* White text in dark mode for visibility */
+}
+
+nav .text-gray-600 {
+    color: #4b5563;
+    transition: color 0.3s ease;
+}
+
+nav .text-gray-600:hover {
+    color: #2563eb;
+}
+
+html.dark nav .text-gray-600 {
+    color: #9ca3af; /* Lighter gray for dark mode */
+}
+
+html.dark nav .text-gray-600:hover {
+    color: #60a5fa; /* Lighter blue for hover in dark mode */
+}
+
+/* Adjust Logo Size */
+nav .logo-link img {
+    height: 3.5rem; /* Reduced from h-10 (2.5rem) to h-8 (2rem) */
+    width: auto;
+}
+
+nav .logo-link span {
+    font-size: 1.125rem; /* Reduced from text-xl (1.25rem) to text-lg (1.125rem) */
+}
+
+/* Topbar */
+.bg-gray-800 {
+    background: #1f2937;
+    transition: background-color 0.3s ease;
+}
+
+html.dark .bg-gray-800 {
+    background: #111827;
+}
+
+/* Product Cards */
+.product-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 192px;
+    object-fit: cover;
+    background-color: #f3f4f6;
+}
+
+/* Ensure product images have a fallback */
+.product-card img[src*='placeholder'] {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.product-card .sale-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #dc2626;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Buttons */
+button, a.bg-blue-600, a.bg-gray-200, button.bg-gray-600 {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover, a.bg-blue-600:hover, a.bg-gray-200:hover, button.bg-gray-600:hover {
+    transform: scale(1.05);
+}
+
+button::after, a.bg-blue-600::after, a.bg-gray-200::after, button.bg-gray-600::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+button:hover::after, a.bg-blue-600:hover::after, a.bg-gray-200:hover::after, button.bg-gray-600:hover::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* Form Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"] {
+    background: #1f2937;
+    border-color: #374151;
+    color: #e5e7eb;
+}
+
+html.dark input[type="text"]:focus,
+html.dark input[type="email"]:focus,
+html.dark input[type="password"]:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+}
+
+/* Search Bar */
+#searchBar {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+#searchBar input {
+    width: 240px;
+    padding-left: 2.5rem;
+    border-radius: 6px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>') no-repeat 10px center;
+    background-size: 20px;
+    transition: width 0.3s ease;
+}
+
+@media (max-width: 640px) {
+    #searchBar input {
+        width: 180px;
+    }
+}
+
+/* Popup Modal */
+#popupModal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+#popupModal.hidden {
+    display: none;
+}
+
+#popupModal .bg-white {
+    animation: popupFadeIn 0.3s ease forwards;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    max-width: 90%;
+    width: 300px;
+    text-align: center;
+}
+
+#popupModal button {
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+html.dark #popupModal {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+html.dark #popupModal .bg-white {
+    background: rgba(31, 41, 55, 0.95);
+    color: #e5e7eb;
+}
+
+@keyframes popupFadeIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Cart and Wishlist Items */
+.cart-item, .wishlist-item {
+    position: relative;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 0;
+    opacity: 0;
+    animation: slideIn 0.3s ease forwards;
+    background-color: #ffffff; /* Light mode background */
+    color: #1f2937; /* Light mode text color */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cart-item:last-child, .wishlist-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item .text-red-500, .wishlist-item .text-red-500 {
+    transition: transform 0.2s ease;
+}
+
+.cart-item .text-red-500:hover, .wishlist-item .text-red-500:hover {
+    transform: scale(1.2);
+}
+
+html.dark .cart-item, html.dark .wishlist-item {
+    border-bottom: 1px solid #374151;
+    background-color: #1f2937; /* Dark mode background */
+    color: #e5e7eb; /* Dark mode text color */
+}
+
+/* Child elements ke liye dark mode styles */
+html.dark .cart-item h3,
+html.dark .cart-item p,
+html.dark .wishlist-item h3,
+html.dark .wishlist-item p {
+    color: #e5e7eb; /* Ensure text is readable in dark mode */
+}
+
+html.dark .cart-item .bg-gray-200,
+html.dark .wishlist-item .bg-gray-200 {
+    background-color: #374151; /* Dark mode button background */
+}
+
+/* Colors for labels in dark mode */
+html.dark .cart-item label.text-gray-600,
+html.dark .wishlist-item .text-gray-600 {
+    color: #9ca3af; /* Dark mode text color */
+}
+
+/* Cart Dropdown Styles */
+.cart-item select {
+    width: auto;
+    background-color: #ffffff; /* Light mode background */
+    color: #1f2937; /* Light mode text */
+    border: 6px solid; /* Light mode border */
+    border-radius: 4px; /* Consistent with other inputs */
+    padding: 0.5rem; /* Consistent padding */
+    cursor: pointer; /* Indicate interactivity */
+    font-size: 0.9; /* Match surrounding text */
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.cart-item select:hover {
+    border-color: #2563eb;
+}
+
+.cart-item select:focus {
+    border-color: #2563eb; /* Light mode focus border */
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); /* Light mode focus shadow */
+    outline: none;
+}
+
+/* Dark Mode Cart Dropdown Styles */
+html.dark .cart-item select {
+    background-color: #1f2937; /* Dark mode background */
+    color: #e5e7eb; /* Dark mode text */
+    border-color: #374151; /* Dark mode border */
+}
+
+html.dark .cart-item select:hover {
+    border-color: #60a5fa;
+}
+
+html.dark .cart-item select:focus {
+    border-color: #60a5fa; /* Dark mode focus border */
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1); /* Dark mode focus shadow */
+}
+
+/* Ensure consistent option styling in dropdowns */
+.cart-item select option {
+    background-color: #ffffff; /* Light mode option background */
+    color: #1f2937; /* Light mode option text */
+}
+
+html.dark .cart-item select option {
+    background-color: #1f2937; /* Dark mode option background */
+    color: #e5e7eb; /* Dark mode option text */
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Order History */
+#orderHistory .order-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+#orderHistory .order-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+#orderHistory .order-header {
+    padding: 1rem;
+    background: #f9fafb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#orderHistory .order-details {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1rem;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+#orderHistory .order-card.active .order-details {
+    max-height: 500px;
+    padding: 1rem;
+}
+
+#orderHistory .order-toggle {
+    font-size: 0.875rem;
+    color: #2563eb;
+    transition: transform 0.3s ease;
+}
+
+#orderHistory .order-card.active .order-toggle {
+    transform: rotate(180deg);
+}
+
+html.dark #orderHistory .order-card {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+html.dark #orderHistory .order-header {
+    background: #111827;
+}
+
+html.dark #orderHistory .order-toggle {
+    color: #60a5fa;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+}
+
+footer a {
+    position: relative;
+    color: #9ca3af;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+
+footer a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #ffffff;
+    transition: width 0.3s ease;
+}
+
+footer a:hover::after {
+    width: 100%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .shop-container {
+        padding: 0 0.75rem;
+    }
+
+    nav .hidden.md\\:flex {
+        display: none;
+    }
+
+    #searchBar input {
+        width: 200px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 0.5rem 0.75rem;
+    }
+
+    #orderHistory .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #orderHistory .order-toggle {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Dark Mode */
+html.dark body {
+    background-color: #111827;
+    color: #e5e7eb;
+}
+
+html.dark nav {
+    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+}
+
+html.dark .product-card {
+    background: #1f2937;
+}
+
+html.dark .dot {
+    background-color: #4b5563;
+}
+
+html.dark .dot.active, html.dark .dot:hover {
+    background-color: #60a5fa;
+}
+
+html.dark .slide {
+    background: #1f2937;
+}
+
+/* Fallback for System Dark Mode Preference (when JavaScript hasn't set a manual preference) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #111827;
+        color: #e5e7eb;
+    }
+
+    nav {
+        background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+    }
+
+    .product-card {
+        background: #1f2937;
+    }
+
+    #orderHistory .order-card {
+        background: #1f2937;
+        border-color: #374151;
+    }
+
+    #orderHistory .order-header {
+        background: #111827;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        background: #1f2937;
+        border-color: #374151;
+        color: #e5e7eb;
+    }
+
+    #popupModal {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    #popupModal .bg-white {
+        background: rgba(31, 41, 55, 0.95);
+        color: #e5e7eb;
+    }
+
+    .slide {
+        background: #1f2937;
+    }
+
+    .dot {
+        background-color: #4b5563;
+    }
+
+    .dot.active, .dot:hover {
+        background-color: #60a5fa;
+    }
+}
+
+/* Theme Toggle Switch */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle label {
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle input[type="checkbox"] {
+    display: none;
+}
+
+.theme-toggle .peer {
+    width: 44px;
+    height: 24px;
+    background-color: #d1d5db;
+    border: 2px solid #9ca3af;
+    border-radius: 12px;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.theme-toggle .peer:checked {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.theme-toggle .peer + div {
+    width: 20px;
+    height: 20px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle .peer:checked + div {
+    transform: translateX(20px);
+}
+
+.theme-toggle .fas {
+    font-size: 1rem;
+    color: #4b5563;
+    margin-left: 8px;
+    transition: color 0.3s ease;
+}
+
+.theme-toggle .fa-sun {
+    display: inline-block;
+}
+
+.theme-toggle .fa-moon {
+    display: none;
+}
+
+.theme-toggle .peer:checked ~ span .fa-sun {
+    display: none;
+}
+
+.theme-toggle .peer:checked ~ span .fa-moon {
+    display: inline-block;
+}
+
+html.dark .theme-toggle .fas {
+    color: #e5e7eb;
+}
+
+/* Currency Toggle */
+.currency-toggle {
+    position: relative;
+}
+
+.currency-toggle select {
+    appearance: none;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>') no-repeat right 0.5rem center;
+    background-size: 1rem;
+    padding-right: 2rem;
+    cursor: pointer;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html.dark .currency-toggle select {
+    background-color: #1f2937;
+    color: #e5e7eb;
+    border-color: #374151;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>');
+}
+
+/* Back Button */
+#backButton {
+    background-color: #2563eb;
+    color: white;
+    padding: 0.2rem 0.75rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#backButton:hover {
+    background-color: #1d4ed8;
+    transform: scale(1.05);
+}
+
+#backButton::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+#backButton:hover::after {
+    width: 200px;
+    height: 200px;
+}
+
+html.dark #backButton {
+    background-color: #60a5fa;
+}
+
+html.dark #backButton:hover {
+    background-color: #3b82f6;
+}
+
+/* Cancel Order Button */
+#cancelOrderButton {
+    background-color: #dc2626;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+}
+
+#cancelOrderButton:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#cancelOrderButton:hover:not(:disabled) {
+    background-color: #b91c1c;
+    transform: scale(1.05);
+}
+
+#cancelOrderButton::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+#cancelOrderButton:hover:not(:disabled)::after {
+    width: 200px;
+    height: 200px;
+}
+
+html.dark #cancelOrderButton {
+    background-color: #ef4444;
+}
+
+html.dark #cancelOrderButton:hover:not(:disabled) {
+    background-color: #dc2626;
+}
+
+html.dark #cancelOrderButton:disabled {
+    background-color: #4b5563;
+}
